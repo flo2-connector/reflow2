@@ -445,7 +445,7 @@ python3 tools/render_skills_and_tools.py --check         # docs/skills-and-tools
 > `test_skill_lint`, `test_check_intent_authority`, `test_check_consumer_reach`, `test_check_verification_ratchet`, `test_vocabulary_reach`,
 > `test_export_to_reaches_the_daemon`, `test_shared_attach_from_another_folder`, `test_one_meaning_for_an_artifact_location`, `test_feedback_is_a_computed_tally`,
 > `test_a_lesson_is_served_at_the_step`, `test_release_workflow`, `test_dependency_currency`, `test_changelog_fragments`,
-> `test_check_private_terms`, `check_private_terms` — so **green here is not green
+> `test_check_private_terms`, `check_private_terms`, `test_check_touched_files_accepted` — so **green here is not green
 > there**, and *"believe CI"* below is not a figure of speech. Run the ones your change touches;
 > [docs/sharpening.md](docs/sharpening.md) says which instrument covers what.
 >
@@ -474,12 +474,9 @@ export there for local work cannot be committed by accident.
 coherence gate (`reflow2_check.py --export`), `self_host_uses_documents`, `check_intent_authority`,
 `check_consumer_reach`, `check_verification_ratchet`, `the_served_surface_names_no_real_person`, the
 copy's own test, and the site's counts of reflow2's design. Each tool stays, and each hermetic suite
-still runs in CI, because the tools are product. **The design is not checked against the code until
-the nightly check on flo2.io's box is built**
-(`req:a-nightly-check-on-the-box-runs-reflow2s-client-against-the-hosted-design-and-the-copy-retires`,
-accepted, not built yet): it will run reflow2's own client against the hosted design and record what
-it finds where `loop_status` shows it. Until then, when your change could move what one of those gates
-guards, run it yourself against a local export, which stays out of git:
+still runs in CI, because the tools are product. Only file drift is read against the design, after
+merge, nightly on flo2.io's box. When your change could move what one of those gates guards, run it
+against a local export, kept out of git:
 
 ```bash
 python3 tools/reflow2_check.py --export docs/design/reflow2/        # design vs build, per item
@@ -504,6 +501,9 @@ the edge is what lets `decision_overtaken_by_promotion` put it to him. Measured 
 59 open ideas found already built carried no such edge
 (`fact:root-cause-built-work-stays-open-because-its-record-is-kept-by-hand-and-the-ship-moves-only-the-capability-2026-10-13`).
 
+- **Last before merge, check every registered file you touched is accepted:**
+  `python3 tools/check_touched_files_accepted.py --member reflow2`, make the call it prints, save
+  the reply, rerun with `--reply FILE`. Exit 1 names each to accept.
 - **Say what you are working on.** `claim_region` on `proj:reflow2`, depth 0, note
   `design PR: <your branch>`, before your first design write, and `release_claim` when the PR is
   merged or abandoned. Claims are advisory (`crates/reflow2-core/src/claims.rs`); with no copy to

@@ -181,6 +181,8 @@ jobs:
         run: python3 tools/check_agents_md_size.py
       - name: AGENTS.md size-ceiling suite (hermetic)
         run: python3 tools/test_check_agents_md_size.py
+      - name: Touched-files-accepted suite (hermetic — a registered file a branch changed is placed from git history, and only the live design's reply passes it)
+        run: python3 tools/test_check_touched_files_accepted.py
       - name: Release workflow shape (hermetic — arm64 built natively, each image smoked before any push, both platforms in one index, a dry run writes nothing)
         # release.yml runs on a tag, so a tag used to be the first thing to test
         # it. This reads its jobs and drives the scripts they call
